@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tombos do Com3ºDN — mapa completo</title>
+<link rel="stylesheet" href="mapas/leaflet/leaflet.css">
+<link rel="stylesheet" href="mapas/tombos.css">
+</head>
+<body>
+<main id="map" aria-label="Mapa dos tombos do Com3ºDN"></main>
+<aside id="panel">
+  <button id="panel-toggle" type="button" aria-expanded="true" aria-controls="panel-content">Camadas e tombos <span aria-hidden="true">☰</span></button>
+  <div id="panel-content">
+    <h1>TOMBOS COM3DN</h1>
+    <p id="status" role="status">Carregando o mapa completo…</p>
+    <div class="actions"><button id="show-all" type="button" disabled>Mostrar tudo</button><button id="fit" type="button" disabled>Enquadrar mapa</button></div>
+    <fieldset id="layers"><legend>Camadas</legend></fieldset>
+    <label class="search-label" for="search">Localizar tombo</label>
+    <input id="search" type="search" placeholder="Nome do imóvel ou da OM" autocomplete="off" disabled>
+    <div id="results" aria-label="Tombos encontrados"></div>
+    <button id="download" type="button" disabled>Baixar KML completo</button>
+    <p class="note">Todas as camadas da fonte estão ativadas ao abrir. Pontos e áreas mantêm as coordenadas do arquivo original.</p>
+  </div>
+</aside>
+<div id="tile-status" role="status" hidden>Mapa de fundo indisponível. As camadas e os tombos continuam disponíveis.</div>
+<script src="mapas/leaflet/leaflet.js"></script>
+<script src="mapas/tombos.js"></script>
+</body>
+</html>
