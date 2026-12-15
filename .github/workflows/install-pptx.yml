@@ -1,0 +1,46 @@
+name: Instalar apresentações PPTX
+on:
+  push:
+    branches: [main]
+    paths: [.github/pptx-install.json]
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruir anexos originais e atualizar botões
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,base64,hashlib,pathlib,subprocess,time
+          repo=os.environ['GITHUB_REPOSITORY']
+          manifest=json.loads(pathlib.Path('.github/pptx-install.json').read_text())
+          def blob(sha):
+              request=urllib.request.Request(f'https://api.github.com/repos/{repo}/git/blobs/{sha}',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(request,timeout=120) as response:result=json.load(response)
+                      data=base64.b64decode(result['content'])
+                      assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==sha
+                      return data
+                  except Exception:
+                      if attempt==3:raise
+                      time.sleep(2**attempt)
+          current=pathlib.Path('index.html').read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(current)).encode()+b'\0'+current).hexdigest()==manifest['index']['original_sha'],'index.html foi alterado durante a instalação'
+          for item in manifest['files']:
+              data=b''.join(blob(part['sha']) for part in item['parts'])
+              assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'],item['original']
+              path=pathlib.Path(item['path']);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+              print('PPTX original verificado:',item['original'])
+          pathlib.Path('index.html').write_bytes(blob(manifest['index']['sha']))
+          subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+          subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+          subprocess.run(['git','add','index.html',*[item['path'] for item in manifest['files']]],check=True)
+          subprocess.run(['git','commit','-m','Adiciona PPTX originais e botões de download nas apresentações'],check=True)
+          subprocess.run(['git','push'],check=True)
+          PY
