@@ -1,14 +1,14 @@
 (()=>{
 'use strict';
 const projects=[
-['PE','Recife','Nova Vila Naval de Recife','3–4','Três torres residenciais estão dispostas em lotes sucessivos junto à água. A proposta reúne estacionamento, blocos baixos de apoio e uma faixa ajardinada com caminhos ao longo da margem.',.99,.46],
-['PE','Cais de Santa Rita · Recife','Nova CPPE','5','A nova sede da Capitania dos Portos de Pernambuco acompanha a frente do cais. A perspectiva destaca três volumes alongados, com alturas diferentes, faixas horizontais de janelas e uma área central coberta.',-.29,.31],
-['CE','Fortaleza','Vila Naval de Fortaleza','6–7','O conjunto residencial combina torres de diferentes alturas com varandas contínuas. A área de convivência entre os edifícios inclui quadra cercada, bancos, canteiros e brinquedos.',.48,.38],
-['PB','Praia do Jacaré','Prédio de PNR','8–9','O edifício de Próprios Nacionais Residenciais ocupa uma das extremidades do conjunto. O projeto aproxima as moradias da quadra poliesportiva e das áreas verdes, com estacionamento ao lado.',.07,.34],
-['PB','Praia do Jacaré','Nova CPPB','9–10','A proposta para a Capitania dos Portos da Paraíba combina fachadas envidraçadas, marquises e um pavilhão com cobertura curva. As perspectivas mostram o pátio de circulação entre os blocos.',.48,.34],
-['AL','Maceió · Terreno do EPM','Nova CPAL','11–12','A nova Capitania dos Portos de Alagoas é organizada em torno de um pátio. O edifício principal se destaca pelas faixas de vidro e pelo volume vertical na entrada. Blocos menores e fileiras de estacionamento completam a implantação.',-.66,.49],
-['AL','Maceió · Terreno PNR CPAL-01','Residências para oficiais e HT','12','A proposta concentra as unidades em uma torre de planta compacta. A perspectiva mostra varandas sobrepostas, esquadrias escuras, um núcleo vertical lateral e vagas no térreo, junto às áreas ajardinadas.',.76,.34],
-['RN','Natal','Nova CPRN','13–14','O estudo para a Capitania dos Portos do Rio Grande do Norte indica o aproveitamento de um galpão existente, um bloco administrativo e um segundo galpão. A maquete representa a disposição geral dos volumes, sem definir fachadas.',.14,1.05]
+['PE','Recife','Nova Vila Naval de Recife','3–4','Três torres residenciais estão dispostas em lotes sucessivos junto à água. A proposta reúne estacionamento, blocos baixos de apoio e uma faixa ajardinada com caminhos ao longo da margem.',-.59,.43],
+['PE','Cais de Santa Rita · Recife','Nova CPPE','5','A nova sede da Capitania dos Portos de Pernambuco acompanha a frente do cais. A perspectiva destaca três volumes alongados, com alturas diferentes, faixas horizontais de janelas e uma área central coberta.',-.18,.32],
+['CE','Fortaleza','Vila Naval de Fortaleza','6–7','O conjunto residencial combina torres de diferentes alturas com varandas contínuas. A área de convivência entre os edifícios inclui quadra cercada, bancos, canteiros e brinquedos.',-2.53,.38],
+['PB','Praia do Jacaré','Prédio de PNR','8–9','O edifício de Próprios Nacionais Residenciais ocupa uma das extremidades do conjunto. O projeto aproxima as moradias da quadra poliesportiva e das áreas verdes, com estacionamento ao lado.',1.93,.35],
+['PB','Praia do Jacaré','Nova CPPB','9–10','A proposta para a Capitania dos Portos da Paraíba combina fachadas envidraçadas, marquises e um pavilhão com cobertura curva. As perspectivas mostram o pátio de circulação entre os blocos.',-.39,.40],
+['AL','Maceió · Terreno do EPM','Nova CPAL','11–12','A nova Capitania dos Portos de Alagoas é organizada em torno de um pátio. O edifício principal se destaca pelas faixas de vidro e pelo volume vertical na entrada. Blocos menores e fileiras de estacionamento completam a implantação.',-.63,.47],
+['AL','Maceió · Terreno PNR CPAL-01','Residências para oficiais e HT','12','A proposta concentra as unidades em uma torre de planta compacta. A perspectiva mostra varandas sobrepostas, esquadrias escuras, um núcleo vertical lateral e vagas no térreo, junto às áreas ajardinadas.',.82,.46],
+['RN','Natal','Nova CPRN','13–14','O estudo para a Capitania dos Portos do Rio Grande do Norte indica o aproveitamento de um galpão existente, um bloco administrativo e um segundo galpão. A maquete representa a disposição geral dos volumes, sem definir fachadas.',0,1.19]
 ];
 const C={stone:0xe0dbd0,white:0xfaf8f0,roof:0xc9cdd0,wall:0xdad5c9,glass:0x527584,deep:0x243c4a,trim:0xabafa9,grass:0x87a670,road:0x66717a,walk:0xd5cebf,water:0x508c9e,wood:0xb37c52};
 const pi=Math.PI, sin=Math.sin,cos=Math.cos;
@@ -22,7 +22,7 @@ function model(id){
  const u=b.map((v,i)=>v-a[i]),v=c.map((n,i)=>n-a[i]);
  let nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],len=Math.hypot(nx,ny,nz);
  if(!len)return;
- const lum=.68+.12*ny/len+.28*Math.max(0,(-.56*nx+.78*ny+.29*nz)/len);
+ const lum=.77+.09*ny/len+.28*Math.max(0,(-.56*nx+.78*ny+.29*nz)/len);
  const ch=n=>Math.min(255,Math.round((n&255)*lum));
  tris.push([a,b,c,ch(color>>16),ch(color>>8),ch(color),nx/len,ny/len,nz/len]);
  }
@@ -37,48 +37,19 @@ function model(id){
  function ground(w,d,c=C.walk){box(0,0,w,d,-1.55,1.55,0xb3aca0);pad(0,0,w,d,c,.001)}
  function tree(x,z,r=1.5){
  box(x,z,.29,.29,0,2.9,0x735948);
- let h=2.5+r*.38,top=point(x,h+1.5*r,z),base=point(x,h-.88*r,z),green=[0x50734b,0x799855,0x69884f,0x40694e][Math.floor(rand()*4)];
+ let h=2.35+r*.35,top=point(x,h+1.16*r,z),base=point(x,h-.88*r,z),green=[0x50734b,0x799855,0x69884f,0x40694e][Math.floor(rand()*4)];
  let ring=Array.from({length:7},(_,i)=>point(x+r*cos(i*2*pi/7),h+rand()*.45,z+r*sin(i*2*pi/7)));
- ring.forEach((p,i)=>{let q=ring[(i+1)%7];tri(p,top,q,green);tri(q,base,p,green)})
+ let upper=ring.map(([u,v,w])=>[.75*u+.25*top[0],v+r*.54,.75*w+.25*top[2]]);
+  ring.forEach((p,i)=>{let j=(i+1)%7,q=ring[j];tri(upper[i],top,upper[j],green);face(p,upper[i],upper[j],q,green);tri(q,base,p,green)})
  }
  function row(x,z,n,dx,dz){for(let i=0;i<n;i++)tree(x+i*dx,z+i*dz,1.15+rand()*.77)}
  function park(x,z,n){
  pad(x,z,n*2.8+1,6.2,C.road,.07);
- for(let j=0;j<=n;j++){let a=x+(j-n/2)*2.8;pad(a,z,.08,5.3,C.white,.10);if(j===n||rand()<.38)continue;
+ for(let j=0;j<=n;j++){let a=x+(j-n/2)*2.8;pad(a,z,.08,5.3,C.white,.10);if(j===n||rand()<.21)continue;
  let c=[0xf1ede7,0x8496a4,0x364650,0xb2bbc1,0xe6e7ea][Math.floor(rand()*5)];
  box(a+1.4,z,1.77,4.1,.18,.72,c);box(a+1.4,z,1.57,2.6,.9,.49,C.deep);box(a+1.4,z,1.56,1.96,1.39,.09,c)}
  }
  function roof(x,z,w,d,y){box(x,z,w,d,y,.35,C.white);box(x,z,w-.65,d-.65,y+.35,.055,C.roof);for(let f of [-1,1]){box(x,z+f*(d/2-.11),w,.22,y+.35,.55,C.white);box(x+f*(w/2-.11),z,.22,d,y+.35,.55,C.white)}}
- function tower(x,z,w,d,n,a,style){
- local(x,z,a,()=>{
- let H=3*n,al=style===3,ce=style===1,pb=style===2,wall=ce?0xd4ad8a:pb?0xb2bec3:al?0xd2caba:C.stone;
- box(0,0,w-1,d-1,0,H,wall);
- for(let i=0;i<n;i++){
- let y=i*3;
- box(0,0,w+.15,d+.25,y,.24,C.white);
- for(let f of [-1,1]){
- let front=f*(d/2-.45),bal=f*(d/2+.34),N=Math.floor(w/3.2);
- box(0,front,w-.9,.15,y+.52,1.96,al?0x33444c:ce?0x866b5d:C.glass);
- for(let j=0;j<=N;j++){let X=(j/N-.5)*(w-1);
- box(X,front,.48,.45,y+.22,2.78,wall);
- if(j<N)box(X+(w-1)/N/2,front,.085,.28,y+.5,2,C.deep)}
- box(0,bal,w,1.92,y,.35,ce?C.white:al?0xc1b6a6:C.white);
- box(0,bal+f*.89,w,.1,y+.35,.67,ce?0xd3bda8:al?0x4a5151:0xb8c6c4);
- box(0,bal+f*.89,w,.13,y+1,.09,al?C.deep:C.white);
- if(al) for(let j=-2;j<=2;j++)box(j*w/5,bal+f*.93,.10,.12,y,2.98,0x453e37);
- box(f*(w/2-.14),0,.13,d*.66,y+.84,1.40,ce?0x82776a:C.glass);
- for(let j=-1;j<=1;j++)box(f*(w/2-.07),d*j*.27,.18,.38,y,3,C.white);
- }
- }
- for(let f of [-1,1])box(f*(w/2-.44),0,.5,d+.4,0,H+.35,C.white);
- if(style===0){for(let f of [-1,1]){box(f*w*.18,0,1.12,d+2.8,0,H+.43,C.white);box(0,f*(d/2+1.33),w*.23,.21,0,H,C.deep);for(let i=1;i<n;i++)box(0,f*(d/2+1.48),w*.24,.24,i*3,.24,C.white)}}
- roof(0,0,w+.3,d+2.74,H);
- let core=al?w/2-.65:0;
- box(core,-d*.24,al?3.7:w*.29,4.3,al?0:H,al?H+2.8:2.35,C.wall);
- if(al)for(let i=0;i<n;i++)box(core+1.88,-d*.24,.08,.86,i*3+1,.98,C.deep);
- roof(core,-d*.24,al?3.75:w*.29,4.36,H+(al?2.8:2.35))
- })
- }
  function block(x,z,w,d,n,col=C.stone,step=3.75){
  const h=step*n;box(x,z,w,d,0,h,col);
  for(let i=0;i<n;i++){
@@ -91,82 +62,284 @@ function model(id){
  }
  roof(x,z,w+.92,d+1,h)
  }
- function court(x,z){
- pad(x,z,17,28,0x378980,.12);pad(x,z,14,24,C.white,.14);pad(x,z,13.72,23.7,0xd38b61,.16);pad(x,z,14,.13,C.white,.20);
- for(let f of [-1,1]){
- pad(x,z+f*9.2,5,5.5,0x3e7197,.18);
- for(let i=-14;i<=14;i+=3.5)box(x+f*8.5,z+i,.11,.11,0,3.7,C.deep);
- box(x+f*8.5,z,.1,28,3.65,.1,C.deep);box(x,z+f*11,.16,.16,0,3,0xeeeeee);box(x,z+f*11,1.8,.13,2.88,1,C.white)}
- }
  function canopy(x,z,w,d,h){for(let f of [-1,1])for(let i=0;i<5;i++)box(x+(i-2)*(w-.9)/4,z+f*(d/2-.6),.31,.31,0,h,C.white);box(x,z,w,d,h,.42,C.white)}
- if(id===0){
- ground(126,83,C.grass);pad(0,35,126,13,C.water);pad(0,-12,118,50,C.road);
- for(let j=-1;j<=1;j++){
- let x=j*38;pad(x,-13,32,40,C.grass,.08);park(x,-31,10);park(x,5,10);
- tower(x,-13,22,10,16,-.53,0);row(x-14,9,6,5,0);
- block(x-4,17,19,7,1);row(x-12,23,4,7,0)}
- pad(0,26,126,2.7,C.walk,.1);row(-59,-39,18,6.75,0)
- }else if(id===1){
- ground(135,42,C.grass);pad(0,13,135,16,C.water);pad(0,-17,135,7,C.road);pad(0,4,135,1.5,C.walk,.11);
- block(-44,-4,33,12,2,0xb2bdbc);block(-5,-4,12,12,2);canopy(-19,-4,15.8,12,7.9);
- block(30,-4,20,12,2);block(48,-4,16,12,3);box(-38,2,2.6,1,0,8.7,C.deep);box(40,2,2,1.1,0,12,C.deep);
- pad(-27,4,3,33,C.wood,.18);pad(10,-4,10,17,C.walk,.05);row(6,-9,3,3.5,0);row(-63,-10,4,0,4);row(60,-7,3,0,4)
- }else if(id===2){
- ground(87,74,C.walk);pad(0,-33,86,6,C.road);park(0,-33,22);
- tower(-24,-14,20,12,16,-.31,1);tower(7,-17,20,12,16,-.31,1);tower(31,9,21,9,9,1.24,1);
- court(7,15);pad(-23,17,28,28,C.grass);row(-34,5,5,0,6);row(20,3,6,0,6);
- for(let i=0;i<4;i++){box(-12,5+i*7,3,1,0,.5,C.white);box(-12,5+i*7,3,1,.5,.1,C.wood)}
- for(let f of [-1,1])box(-24+f*2,17,.3,.3,0,3,C.wood);box(-24,17,5,.35,3,.28,C.wood);box(-24,17,1.4,.85,.65,.16,C.wood);for(let f of [-1,1])box(-24+f*.64,17,.06,.06,.65,2.4,C.deep)
- }else if(id===3){
- ground(66,55,C.grass);pad(-23,0,19,55,C.road);park(-23,19,6);park(-23,-19,6);
- pad(2,0,29,29,C.walk,.06);tower(1,-4,19,12,6,-.55,2);court(22,6);row(-12,-21,8,5,0);row(-12,22,8,5,0);row(-14,-12,6,0,5);pad(0,18,3,19,C.walk,.07)
- }else if(id===4){
- ground(99,66,C.road);pad(0,29,99,8,C.walk);
- block(-15,-17,53,13,2);box(-14,-10,55,2,3.93,.4,C.white);canopy(-42,-12,9,17,7.75);
- box(-44,-4,1,5,0,9,C.wall);block(29,14,28,11,2);canopy(36,-15,21,15,6);
- box(17,20,1.2,4,0,9,0xbcb5a7);
- for(let i=0;i<16;i++){let a=(i-8)*pi/16,b=(i-7)*pi/16;
- let pts=[a,b].map(t=>[-28+9*sin(t),6.4+1.7*cos(t)]);
- let [[x,y],[u,v]]=pts;
- face(point(x,y,3),point(x,y,23),point(u,v,23),point(u,v,3),C.white);
+ // Footprints are traced in a local x/z plane. Positive z is the front.
+ function patch(points,c,y=.06){
+  const p=points.map(([x,z])=>point(x,y,z));
+  for(let i=1;i<p.length-1;i++){
+   let u=p[i],v=p[i+1],a=p[0];
+   if((u[2]-a[2])*(v[0]-a[0])<(u[0]-a[0])*(v[2]-a[2]))tri(a,v,u,c);else tri(a,u,v,c)
+  }
  }
- for(let f of [-1,1])for(let j=0;j<5;j++)box(-28+f*8.93,3+j*5,.32,.32,0,6.46,C.white);
- park(0,14,9);row(-13,26,10,6,0);pad(1,-2,22,3,C.grass,.2);row(-8,-2,4,5.2,0)
+ function disk(x,z,r,c,y=.12,rz=r){patch(Array.from({length:32},(_,i)=>[x+r*cos(i*pi/16),z+rz*sin(i*pi/16)]),c,y)}
+ function strip(x,z,X,Z,w,col,y=.12){
+  let h=.5*w/Math.hypot(X-x,Z-z),a=(Z-z)*h,b=(x-X)*h;
+  patch([[x+a,z+b],[X+a,Z+b],[X-a,Z-b],[x-a,z-b]],col,y)
+ }
+ function path(path,w,col,y=.12){for(let i=1;i<path.length;i++)strip(...path[i-1],...path[i],w,col,y)}
+ function palm(x,z,h=5){
+  box(x,z,.22,.22,0,h,0x937659);
+  for(let i=0;i<11;i++){
+   let a=i*2.4,u=cos(a),v=sin(a),r=h*(.34+rand()*.21);
+   let p=point(x,h,z),t=point(x+r*u,h+rand()*1.6-.97,z+r*v);
+   let l=point(x+r*.52*u+v*.42,h+.7,z+r*.52*v-u*.42),b=point(x+r*.52*u-v*.42,h+.7,z+r*.52*v+u*.42);
+   face(p,l,t,b,0x507d39);face(p,b,t,l,0x6d9345)
+  }
+ }
+ function green(x,z,w,d){box(x,z,w,d,.08,.31,0xd6d1bc);pad(x,z,w-.33,d-.33,0x6e9040,.4)}
+ function parking(x,z,n,rot=0){local(x,z,rot,()=>park(0,0,n))}
+ function sign(x,z,y,w,h,text){
+  const ctx=document.createElement('canvas').getContext('2d');
+  ctx.canvas.width=1200;ctx.canvas.height=90;
+  ctx.fillStyle='white';ctx.textBaseline='middle';ctx.font='bold 64px Arial,sans-serif';ctx.textAlign='center';
+  ctx.fillText(text,600,45,1180);
+  let mask=ctx.getImageData(0,0,1200,90).data;
+  const A=point(x-w/2,y+h/2,z),B=point(x-w/2,y-h/2,z),D=point(x+w/2,y-h/2,z),E=point(x+w/2,y+h/2,z);
+  face(A,B,D,E,C.white);
+  tris.at(-2).push(mask,false);tris.at(-1).push(mask,true)
+ }
+ function barrel(x,z,w,d,y,rise){
+  for(let i=0;i<20;i++){
+   let [a,b]=[i,i+1].map(j=>(j-10)*pi/20);
+   let l=z+sin(a)*d/2,r=z+sin(b)*d/2,Y=y+rise*cos(a),H=y+rise*cos(b);
+   face(point(x-w/2,Y,l),point(x-w/2,H,r),point(x+w/2,H,r),point(x+w/2,Y,l),i%3===0?0xd1cbc5:C.white)
+  }
+  for(let f of [-1,1])for(let j=0;j<=4;j++)box(x+(j-2)*(w-.8)/4,z+f*(d/2-.5),.22,.26,0,y+.55,C.trim)
+ }
+ function roundEnd(x,z,r,y,h,c){
+  let p=Array.from({length:19},(_,i)=>[x-r*cos((i-9)*pi/18),z+r*sin((i-9)*pi/18)]);
+  patch(p,c,y+h);
+  for(let i=1;i<p.length;i++){
+   let [a,b]=p[i-1],[u,v]=p[i];
+   face(point(a,y,b),point(u,y,v),point(u,y+h,v),point(a,y+h,b),c)
+  }
+ }
+ function court(x,z){
+  pad(x,z,17,28,0x3470a3,.13);pad(x,z,14,25,C.white,.14);pad(x,z,13.8,24.8,0x339574,.15);
+  pad(x,z,9.5,21,C.white,.16);pad(x,z,9.27,20.78,0xd59e70,.17);
+  disk(x,z,1.67,C.white,.18);disk(x,z,1.54,0x3367a0,.19);pad(x,z,14,.12,C.white,.21);
+  for(let f of [-1,1]){
+   pad(x,z+f*9.2,4.5,5.5,0x3d6ca1,.18);
+   disk(x,z+f*6.5,1.95,C.white,.19);disk(x,z+f*6.5,1.83,0x3d6ca1,.2);
+   for(let i=-14;i<=14;i+=3.5)box(x+f*8.5,z+i,.083,.083,0,4.25,C.deep);
+   for(let i=-8;i<=8;i+=4)box(x+i,z+f*14,.08,.08,0,4.25,C.deep);
+   for(let j=1;j<=4;j++){box(x+f*8.5,z,.058,28,j,.05,C.road);box(x,z+f*14,17,.07,j,.05,C.road)}
+   box(x,z+f*11,.16,.16,0,3,0xeeeeee);box(x,z+f*11,1.8,.13,2.88,1,C.white)
+  }
+ }
+ function residence(x,z,w,d,n,a,type){
+  local(x,z,a,()=>{
+   const rec=type===0,ce=type===1,pb=type===2,al=type===3,H=n*3.1;
+   const wall=al ? 0xd9ccba:ce?0xe6c9a9:pb?0xc3cdd2:0xe9e6dd;
+   const rail=al ? 0x323333:ce?0xd8bca4:0xa4bec1;
+   const N=rec?6:ce?7:pb?5:4;
+   const hw=w/2,hd=d/2;
+   box(0,0,w-1,d-1,0,H,wall);
+   for(let j=0;j<n;j++){
+    let y=j*3.1;
+    box(0,0,w,d,y,.21,C.white);
+    for(let f of [-1,1]){
+     for(let i=0;i<N;i++){
+      let x=(i-(N-1)/2)*w/N,bal=rec?i!==2&&i!==3:ce?i===2||i===3||i===4:pb?i===1||i===3:i<2;
+      let glass=al ? 0x667073:ce?0xb89f86:0x83949c;
+      let bw=w/N;
+      if(ce&&j<4)box(x,f*(hd-.47),bw,.14,y+.2,2.86,0xcc8c6c);
+      box(x,f*(hd-.29),bw*(bal ? .93:.64),.28,y+(bal ? .26:1),bal?2.37:1.21,glass);
+      if(bal){
+       box(x,f*(hd+.42),bw+.02,1.89,y,.27,C.white);
+       box(x,f*(hd+1.28),bw,.1,y+.27,.68,rail);
+       box(x,f*(hd+1.28),bw,.14,y+.96,.09,al?C.deep:C.white);
+       box(x,f*(hd-.11),.08,.1,y+.25,2.53,C.white)
+      }
+     }
+     if(ce){
+      box(0,f*(hd+.12),w+.5,1.42,y,.42,C.white);
+      for(let u of [-1,1])box(u*w*.22,f*(hd+.4),.4,1.86,y,3.1,C.white)
+     }
+     if(rec)for(let j of [-1,1]){
+      box(j*w*.166,f*(hd+.32),1.04,2.58,y,3.1,C.white);
+      box(j*w*.103,f*(hd+.26),1.1,1.68,y,3.1,0x344b59)
+     }
+     for(let j=0;j<3;j++)box(f*(hw-.39),(j-1)*d*.26,.26,ce?1.02:1.47,y+1,1.18,0x4d5960);
+     if(al||pb||ce){
+      box(f*(hw+.10),-d*.12,1.54,d*.85,y,.28,C.white);
+      box(f*(hw-.33),-.13*d,.5,d*.78,y+.23,2.36,al ? 0x404344:pb?0x617988:0xdcbd9f);
+      for(let l=0;l<5;l++)box(f*(hw-.01),d*(l*.162-.46),.14,.13,y+.22,2.78,al ? 0xc9c0b2:C.white);
+      box(f*(hw+.82),-.12*d,.09,d*.83,y+.3,.77,rail)
+     }
+    }
+   }
+   roof(0,0,w+(rec?.54:1.95),d+2.79,H);
+   let cx=al?hw-.8:0;
+   box(cx,-d*.32,al?3.9:w*.29,4.7,al?0:H,al?H+2.8:2.3,wall);
+   if(al)for(let i=0;i<n;i++)box(cx+1.97,-d*.33,.09,1.1,i*3.1+1,1.18,C.deep);
+   if(rec){for(let f of [-1,1])roof(f*w*.345,0,w*.295,d+2.59,H+.62)}
+   if(pb){box(0,hd+.56,1.23,1.05,0,H,0x435567);box(0,0,w*.75,d*.6,H+.5,1.52,C.glass)}
+   roof(cx,-d*.32,al?4:w*.29,4.7,H+(al?2.8:2.3))
+  })
+ }
+ if(id===0){
+  // Recife, p. 4 — curved waterfront, three separate courts and boulevard
+  ground(158,100,C.water);
+  const shore=[[-79,48],[-52,46],[-37,43],[-17,37],[6,28],[26,18],[43,8],[58,-2],[79,-20]];
+  patch([[-79,-50],...shore,[79,-50]],0x80925b,.025);path(shore,1.2,0x999995,.21);
+  pad(0,-44,158,12,C.road,.05);pad(-66,0,25,92,C.walk,.05);pad(-69,-3,11,92,C.road,.065);
+  disk(-68,9,10,C.road);disk(-68,9,6.7,C.walk,.15);disk(-68,9,6,0x64844b,.17);palm(-68,9,6);
+  for(let i=-70;i<78;i+=7)pad(i,-44,4,.2,C.white,.08);
+  pad(-3,-17,99,35,C.road,.056);pad(-9,3,86,9,C.road,.065);
+  for(let [x,z] of [[-42,-12],[-3,-14],[25,-16]]){
+   pad(x,z,20,24,C.grass,.079);residence(x,z,20,9.4,16,.96,0);
+   park(x,z-15,7);parking(x+11.6,z,7,pi/2)
+  }
+  park(-9,4,9);park(-41,4,7);row(-51,-36,18,5.5,0);row(-46,9,11,6.5,0);
+  for(let x of [-44,-24])block(x,16,13,7,1);block(-12,15,5,5,1);
+  canopy(-52,10,6.4,7,4.2);
+  path([[-52,35],[-45,34],[-36,29],[-29,28],[-17,29],[-8,25],[1,17],[12,16],[22,11],[39,1],[46,-4]],2.4,0xe4d9c2,.15);
+  for(let i=0;i<9;i++)disk(28,11,6-i*.54,i%2?C.grass:C.walk,.12+i*.06,3.2-i*.32);
+  for(let i=0;i<23;i++){let x=i*3.67-51;tree(x,38-(x+53)*.31+sin(i*2)*1.52,1.45)}
+  row(-46,-27,3,4,0);row(-48,24,7,5,0);row(-34,-21,4,0,5);row(-17,-24,5,0,5);row(14,-24,4,0,5);row(40,-30,6,0,4);
+  for(let i=0;i<12;i++)palm(-57,-34+i*6,4.6);
+  patch([[47,-35],[78,-35],[78,-22],[47,1]],0xc8c4be,.09)
+ }else if(id===1){
+  // Recife, p. 5
+  ground(142,46,0x929a6c);pad(0,14,142,18,0x637f76,.05);pad(0,-18,142,10,C.road);
+  for(let i=-68;i<70;i+=8)pad(i,-18,4,.16,C.white,.07);
+  pad(0,-11,138,2.3,0xb3ae9c,.2);box(0,4.75,142,.68,-.2,.79,0xb4ae9f);
+  for(let [x,w,floors] of [[-43,35,2],[-3,11,2],[33,20,2],[50,14,3]]){
+   block(x,-4,w,12,floors,0x899598,4.1);
+   for(let i=0;i<floors;i++){
+    box(x,2.18,w,.2,4.1*i+.92,1.78,0x9baea7);
+    box(x,2.24,w+.1,.32,4.1*i+2.7,1.4,0x69747c)
+   }
+   box(x+w*.2,2.32,1.88,.8,0,4.1*floors+1.25,0x2e393d);
+   for(let i=0;i<floors;i++)box(x+w*.2,2.76,.58,.1,i*4.1+1,1.29,0xadbab6);
+   box(x-w*.05,2.12,w*.26,.22,.17,2.5,0x425457)
+  }
+  barrel(-16.5,-4,16,12.4,7.1,1.36);pad(-16.5,-4,16,13,0x546270,.1);
+  pad(-25,-2,3.4,24,C.walk,.14);box(-25,11,3.4,13,.15,.52,0xbd9c80);
+  box(-11,10,1,10,.23,.4,0x664137);box(-11,15,4,1,.23,.4,0x664137);
+  pad(9,-3,9,17,0xb39b87,.13);canopy(13,-10,10,4,4.7);
+  for(let x of [-62,-30,5,9,13,60])palm(x,1.6,5.4);
+  box(18,0,.12,.12,0,9,C.white)
+ }else if(id===2){
+  // Fortaleza, p. 7
+  ground(82,76,0xc9c6bf);
+  const lot=[[-37,-19],[5,-21],[19,-36],[27,-33],[25,-22],[36,-22],[26,29],[-30,34]];
+  patch(lot,C.grass,.05);path([...lot,lot[0]],1.1,C.white,.16);
+  strip(-39,-34,-31,37,4,C.road,.08);strip(-37,37,40,31,5.3,C.road,.08);
+  pad(-1,2,4.9,49,C.road,.1);strip(-29,28,26,24,5,C.road,.13);
+  residence(14,-15,22,10,16,-.91,1);residence(14,9,20,10,16,-.91,1);residence(-17,13,17,9,9,-.91,1);
+  local(-17,-9,pi/2,()=>court(0,0));
+  pad(-16,2,27,3.1,C.walk,.13);pad(1,3,2.6,43,C.walk,.14);
+  for(let x of [-26,-19,-12,-5]){box(x,2,2.4,.71,.17,.4,C.white);box(x,2,2.4,.71,.57,.09,C.wood)}
+  row(27,-20,6,-.6,6);row(-29,6,5,.8,4);park(13,24,7);
+  pad(-27,9,5.7,6,0xe5cc98,.13);
+  for(let f of [-1,1])box(-27+f*2,9,.21,.21,0,3,C.wood);box(-27,9,4.4,.2,3,.22,C.wood);
+  box(-27,9,1.3,.68,.76,.16,C.wood);for(let f of [-1,1])box(-27+f*.59,9,.06,.06,.77,2.3,C.deep)
+ }else if(id===3){
+  // Jacaré, p. 9
+  ground(93,77,C.grass);pad(0,21,93,34,0x484c51);pad(-26,-16,39,43,0x484c51);
+  pad(42,-16,5,44,C.walk);pad(0,3,92,1.3,C.white,.07);
+  residence(20,-13,23,11,6,-.55,2);
+  local(4,-27,pi/2,()=>court(0,0));
+  for(let x of [-40,-30,-19,-10])parking(x,-9,8,pi/2);
+  for(let z of [13,27])for(let x of [-31,0,32])park(x,z,9);
+  for(let x of [-15,16]){green(x,21,1.5,28);for(let z of [11,18,25,32])palm(x,z,4.6)}
+  row(-42,-35,13,6.7,0);green(25,-1,18,2);row(-41,-24,5,6,0);path([[35,-32],[37,-16],[31,-6],[30,3]],1.6,C.walk,.18)
+ }else if(id===4){
+  // Jacaré, pp. 9–10 — curved eaves and the public service wing
+  ground(110,80,0x41464f);pad(0,-37,110,6,C.grass);
+  block(-14,-25,45,12,2,0xc8c7b9,4.2);
+  box(-13,-18.3,49,3,4.05,.37,C.white);
+  box(-15,-25,51,15,8.35,.52,0xeae6dc);roundEnd(-40.5,-25,7.5,8.35,.53,0xeae6dc);
+  box(-40,-18,.68,6.8,0,8.5,0xb5b09f);
+  box(-14,-18.83,33,.35,5.2,2.18,0x3f515e);
+  box(-11,-18.56,27,.29,7.41,.98,0x6e7b7a);
+  sign(-11,-18.37,7.91,19,1.17,'Capitania dos Portos da Paraíba');
+  for(let x of [-32,-24,-16,-8,0,7])box(x,-17.6,.23,.23,0,4.06,C.white);
+  canopy(22,-25,27,14,8.3);canopy(-34,15,14,40,7.7);
+  block(-34,16,12,19,2,0xcfcfc7);box(-34,15,14.3,40,7.65,.3,C.roof);
+  block(23,21,37,12,2,0xe1ded7,3.85);block(36,11,11,12,2,C.stone,3.85);
+  box(4.4,21,.83,15,0,9,0xbfb9ac);box(16,27.48,23,.86,3.2,1.55,0x526563);
+  sign(16,27.96,4.1,18,1.06,'Capitania dos Portos da Paraíba');
+  sign(21,27.96,3.43,8,.47,'Atendimento ao Público');
+  for(let x=6;x<28;x+=1.3)box(x,28.3,1.32,1.5,0,1.95+.49*rand(),0x557942);
+  box(16,28.3,23,1.2,0,1.92,0x60764e);
+  green(-12,12,3,38);for(let z=-5;z<=29;z+=6)palm(-12,z,5);
+  green(18,35,33,2);park(28,0,11);park(28,-10,11);
+  for(let i=0;i<3;i++)box(-45,11+i*3,8,1,.12,.19,C.walk)
  }else if(id===5){
- ground(88,62,C.road);pad(0,27,88,7,C.grass);pad(0,-28,88,5,C.grass);
- block(19,-17,32,15,3);block(-3,-15,11,14,2);box(4,-9,5,4,0,12.8,C.white);canopy(12,-6,11,6,3.55);
- block(2,17,22,10,1);block(28,17,14,10,1);
- for(let j=-1;j<=1;j++)park(-26,3+j*10,9);
- canopy(-25,-21,25,7,3.3);row(-39,-27,13,6,0);row(40,-25,8,0,6);row(-6,26,7,7,0);pad(23,7,24,3,C.grass,.09);row(14,7,5,4,0);
+  // Maceió, p. 12
+  ground(106,65,0x979896);pad(-50,0,6,65,0xcabd9e);strip(-52,-32,-52,32,3,C.water,.12);
+  patch([[-50,-32],[-46,-32],[-48,0],[-53,32]],C.grass,.13);
+  pad(50,0,6,65,C.road);pad(0,-30,93,5,C.grass);
+  box(-27,-22,36,9,.04,.36,0x849d5a);row(-42,-22,4,5.7,0);
+  block(-9,-23,16,8,1);
+  block(12,-15,10,24,3,0xb9bcbf,3.6);
+  box(16.6,-2,5.5,4,0,11.1,0xdfddd8);
+  block(31,-15,19,20,2,0xe0dfd9,4.0);block(23,-9,11,9,2,0xe0dfd9,4);
+  box(31,-4.5,21.8,.99,6.15,1.84,0x384550);
+  sign(31,-3.96,7.08,20.6,1.32,'CAPITANIA DOS PORTOS DE ALAGOAS');
+  box(18.6,-.24,9.2,5,3.55,.6,C.deep);
+  for(let x of [15,22])box(x,1.85,.24,.25,0,3.55,C.deep);
+  box(16.5,2.6,.09,.09,0,9,C.white);box(17.85,2.6,2.6,.09,7,1.6,0x267246);
+  face(point(16.83,7.8,2.7),point(17.85,7.19,2.7),point(18.87,7.8,2.7),point(17.85,8.41,2.7),0xf5c234);
+  for(let i=0;i<16;i++)tri(point(17.85,7.8,2.8),point(17.85+.34*cos(i*pi/8),7.8+.34*sin(i*pi/8),2.8),point(17.85+.34*cos((i+1)*pi/8),7.8+.34*sin((i+1)*pi/8),2.8),0x223b75);
+  for(let x of [-40,-31,-21])parking(x,13,11,pi/2);
+  green(31,8,18,4);for(let x of [25,30,35])palm(x,8);
+  for(let j=0;j<8;j++)pad(38,1+j*.9,2.5,.4,C.white,.18);
+  canopy(-1,20,25,12,5.4);block(29,22,19,9,1);
+  parking(44,16,8,pi/2);row(44,-25,4,0,5);
+  disk(-7,2,4,0xbdbbb0);for(let i=0;i<8;i++)strip(-7,2,-7+3.9*cos(i*pi/4),2+3.9*sin(i*pi/4),.45,C.white,.18)
  }else if(id===6){
- ground(35,34,C.walk);pad(0,-14,35,5,C.grass);pad(-14,0,5,33,C.grass);
- tower(0,-3,13,12,10,0,3);park(0,12,8);row(-14,-12,5,0,5);row(14,-11,4,0,5);row(-8,-15,4,5,0);
- for(let j=0;j<6;j++)box(-10+j*4,16,.1,.1,0,1,C.deep)
+  // PNR CPAL-01
+  ground(32,31,0xd7d4ca);
+  residence(-1,-2,12.2,11.6,10,0,3);
+  green(-12,-2,6,22);green(11,-6,7,15);green(-1,-13,24,3);
+  row(-12,-10,4,0,5);row(11,-11,3,0,4.4);row(-6,-13,4,4,0);
+  pad(-5,12,19,6,0x9e9a92);
+  for(let i=0;i<=6;i++)pad(-14.5+i*3.12,12,.09,6,C.white,.09);
+  pad(11,11,9,9,0xe8e4db,.12);for(let f of [-1,1])strip(11+f*1.5,6.5,11+f*1.5,15,.06,C.trim,.17);
+  green(5.4,10,1.3,8);green(-5,7.8,10,1.03);palm(10,1,5.1);palm(-12,6,4.7)
  }else{
- ground(104,68,C.grass);pad(-45,0,14,68,C.water);pad(8,0,86,63,C.road);
- pad(-29,-17,16,24,C.grass,.05);row(-34,-25,4,0,5);row(-29,-24,4,0,5);
- box(-6,-20,33,8,0,6,C.wall);roof(-6,-20,33,8,6);box(18,-11,7,25,0,7.6,C.wall);roof(18,-11,7,25,7.6);box(35,5,12,8,0,5,C.stone);roof(35,5,12,8,5);
- park(-4,-6,10);park(6,-28,16);park(35,18,8);pad(-20,18,28,26,C.grass,.1);row(-30,11,4,6,0)
+  // Natal, p. 14 — site study, not a proposed facade
+  ground(116,76,0xb7b7ac);
+  const boundary=[[-41,-34],[21,-34],[21,-15],[54,-15],[54,36],[49,36],[14,8],[-14,8],[-14,-6],[-43,-6]];
+  pad(-10,-20,62,28,0x879277,.05);pad(3.5,1,35,14,0x879277,.05);
+  patch([[12,-15],[54,-15],[54,36],[49,36],[12,6]],0x858983,.06);
+  pad(-51,0,14,76,0x457d8d,.13);strip(-45,-38,-45,38,2,C.walk,.17);
+  path([...boundary,boundary[0]],.31,C.white,.2);
+  pad(-8,-16,49,12,C.road,.075);
+  for(let z of [-30,-25,-20,-15,-10])row(-42,z,3,2.7,.2);
+  pad(-32,-7,33,3,C.road,.09);
+  box(-20,-24,38,7.6,.02,4.8,C.wall);roof(-20,-24,38,7.6,4.8);
+  box(9,-13,7.6,24,.03,6.4,C.wall);roof(9,-13,7.6,24,6.4);
+  box(31,2,13,8,.03,4.9,C.stone);roof(31,2,13,8,4.9);
+  pad(33,-6,22,5,0x91aa67,.15);
+  park(-12,-16,6);park(-12,-9,6);park(-7,-31,14);parking(-11,1,4,pi/2);parking(17,-19,8,pi/2);
+  parking(44,9,6,pi/2);strip(11,3,51,35,4,C.road,.19);strip(51,34,51,-12,3,C.road,.18)
  }
  return tris
 }
 // Orthographic projection and per-pixel depth test. All dimensions are relative.
 function scene(id){
- const tris=model(id),pts=tris.flatMap(t=>t.slice(0,3));
+ const tris=model(id),pts=[...new Set(tris.flatMap(t=>t.slice(0,3)))];
  const ranges=[0,1,2].map(k=>{let a=pts.map(p=>p[k]);return [Math.min(...a),Math.max(...a)]});
  const center=ranges.map(([a,b])=>(a+b)/2);
- for(const p of new Set(pts))for(let i=0;i<3;i++)p[i]-=center[i];
- const S=880,L=projection(-1.09,.9),span=Math.hypot(...ranges.map(r=>r[1]-r[0])),scale=(S-4)/span,shadow=new Float32Array(S*S).fill(-Infinity);
+ for(const p of pts)for(let i=0;i<3;i++)p[i]-=center[i];
+ const S=1250,L=projection(-1.09,.9),span=Math.hypot(...ranges.map(r=>r[1]-r[0])),scale=(S-4)/span,shadow=new Float32Array(S*S).fill(-Infinity);
  function projection(a,e){return [[cos(a),0,-sin(a)],[sin(a)*sin(e),-cos(e),cos(a)*sin(e)],[sin(a)*cos(e),sin(e),cos(a)*cos(e)]]}
  function dot(p,u){return p[0]*u[0]+p[1]*u[1]+p[2]*u[2]}
  function project(p,M,k,x,y){return [x+dot(p,M[0])*k,y+dot(p,M[1])*k,dot(p,M[2])*k]}
- for(let p of new Set(pts))p.light=project(p,L,scale,S/2,S/2);
+ for(let p of pts)p.light=project(p,L,scale,S/2,S/2);
  function paint(w,h,M,k,ox,oy,depth,rgba){
  let light=!rgba;
+ if(!light)for(const p of pts)p.screen=project(p,M,k,ox,oy);
  for(let t of tris){
+ if(light&&t[9])continue;
  if(t[6]*M[2][0]+t[7]*M[2][1]+t[8]*M[2][2]<=0)continue;
  let a=t[0].light,b=t[1].light,c=t[2].light;
- let A=light?a:project(t[0],M,k,ox,oy),B=light?b:project(t[1],M,k,ox,oy),D=light?c:project(t[2],M,k,ox,oy);
+ let A=light?a:t[0].screen,B=light?b:t[1].screen,D=light?c:t[2].screen;
  let x0=Math.max(0,Math.ceil(Math.min(A[0],B[0],D[0]))),x1=Math.min(w-1,Math.floor(Math.max(A[0],B[0],D[0]))),y0=Math.max(0,Math.ceil(Math.min(A[1],B[1],D[1]))),y1=Math.min(h-1,Math.floor(Math.max(A[1],B[1],D[1])));
  const u=B[0]-A[0],v=B[1]-A[1],q=D[0]-A[0],r=D[1]-A[1],det=u*r-v*q;
  if(Math.abs(det)<.00001)continue;
@@ -176,19 +349,29 @@ function scene(id){
  for(let x=x0,pos=y*w+x;x<=x1;x++,pos++,f+=du,g+=dv){
  if(f<-.000001||g<-.000001||f+g>1.000001)continue;
  const l=1-f-g,z=l*A[2]+f*B[2]+g*D[2];if(z<=depth[pos])continue;
+ if(t[9]){
+   const U=t[10]?f+g:g,V=t[10]?f:f+g;
+   let ink=t[9][((Math.min(89,V*90|0)*1200+Math.min(1199,U*1200|0))*4)+3];
+   if(!ink||ink<60)continue;
+   let j=4*pos;rgba[j]=rgba[j+1]=rgba[j+2]=253;rgba[j+3]=255;depth[pos]=z;continue
+ }
  depth[pos]=z;if(light)continue;
- let sx=Math.round(l*a[0]+f*b[0]+g*c[0]),sy=Math.round(l*a[1]+f*b[1]+g*c[1]),sz=l*a[2]+f*b[2]+g*c[2]+2.3;
- let m=sy*S+sx,br=1-.06*((shadow[m]>sz)+(shadow[m+1]>sz)+(shadow[m-1]>sz)+(shadow[m-S]>sz)+(shadow[m+S]>sz));
+ let sx=Math.round(l*a[0]+f*b[0]+g*c[0]),sy=Math.round(l*a[1]+f*b[1]+g*c[1]),sz=l*a[2]+f*b[2]+g*c[2]+4.6;
+ let m=sy*S+sx,br=1-.047*((shadow[m]>sz)+(shadow[m+1]>sz)+(shadow[m-1]>sz)+(shadow[m-S]>sz)+(shadow[m+S]>sz));
  let j=pos*4;rgba[j]=br*t[3];rgba[j+1]=br*t[4];rgba[j+2]=(br*.8+.2)*t[5];rgba[j+3]=255;
  }
  }
  }
  }
  paint(S,S,L,scale,S/2,S/2,shadow,null);
- return (w,h,a,e,zoom=1,dx=0,dy=0)=>{
+ return (w,h,a,e,zoom=1,dx=0,dy=0,focus=null)=>{
  const M=projection(a,e);let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
  for(let p of pts){let x=dot(p,M[0]),y=dot(p,M[1]);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  let k=Math.min(w/(x1-x0),h/(y1-y0))*.9*zoom,buf=new Uint8ClampedArray(w*h*4);
+ if(focus){
+ const p=focus.map((v,i)=>v-center[i]);
+ x0=x1=dot(p,M[0]);y0=y1=dot(p,M[1]);
+ }
  paint(w,h,M,k,w*(.5+dx)-(x1+x0)*k/2,h*(.5+dy)-(y1+y0)*k/2,new Float32Array(w*h).fill(-Infinity),buf);return buf
  }
 }
@@ -241,7 +424,7 @@ class DNArchitecture extends HTMLElement{
  <div class="heading"><div><b id="maquete-titulo"></b><span></span></div><button id="full">Tela cheia</button><button id="close" aria-label="Fechar visualizador">✕</button></div>
  <div class="bar"><select aria-label="Vista da maquete"><option>Perspectiva</option><option>Frontal</option><option>Lateral</option><option>Superior</option><option disabled>Livre</option></select>
  <button id="less" aria-label="Reduzir">−</button><button id="reset" title="Restaurar vista inicial">100%</button><button id="more" aria-label="Ampliar">+</button>
- <div class="actions"><button id="move">Mover</button><button id="compare">Ver referência</button></div></div>
+ <div class="actions"><button id="detail">Letreiro</button><button id="move">Mover</button><button id="compare">Ver referência</button></div></div>
  <div class="stage"><canvas tabindex="0" aria-label="Maquete 3D. Use as setas para girar, mais e menos para zoom e zero para restaurar."></canvas></div>
  <div class="foot"><span>Arraste para girar · Use a roda ou dois dedos para ampliar · 100% restaura a vista</span><a target="_blank" rel="noopener">Abrir PDF ↗</a></div>
  </div></dialog>`;
@@ -255,29 +438,30 @@ class DNArchitecture extends HTMLElement{
  all('.filters button').forEach(x=>x.setAttribute('aria-pressed',String(b===x)));
  let n=0;all('article').forEach((x,i)=>{x.hidden=b.textContent!=='Todos'&&b.textContent!==projects[i][0];if(!x.hidden)n++});$('.count').textContent=n+(n===1?' maquete':' maquetes')
  });
- let render,id,a,e,zoom,dx,dy,pan=false,frame=0,timer=0,ref='',pointers=new Map();
+ let focus=null,render,id,a,e,zoom,dx,dy,pan=false,frame=0,timer=0,ref='',pointers=new Map();
  const clamp=(n,l,h)=>Math.min(h,Math.max(l,n));
  function draw(moving=false){
  cancelAnimationFrame(frame);
  frame=requestAnimationFrame(()=>{
  if(!dialog.open||!render||canvas.hidden||!canvas.clientWidth)return;
  let w=canvas.clientWidth,h=canvas.clientHeight,k=Math.min(moving ? .76 : 1.8,Math.sqrt((moving?310000:1900000)/(w*h)));
- w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));put(canvas,render(w,h,a,e,zoom,dx,dy),w,h)
+ w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));put(canvas,render(w,h,a,e,zoom,dx,dy,focus),w,h)
  });clearTimeout(timer);if(moving)timer=setTimeout(()=>draw(),145)
  }
  function preset(i=0){
+ focus=null;
  [a,e]=[[projects[id][5],projects[id][6]],[0,.045],[pi/2,.045],[0,pi/2]][i];
  view.selectedIndex=i;zoom=1;dx=dy=0;reset.textContent='100%';pan=false;move.textContent='Mover';canvas.style.cursor='grab';draw()
  }
- function magnify(f){zoom=clamp(zoom*f,.5,5);reset.textContent=Math.round(zoom*100)+'%';draw(true)}
- function rotate(x,y){a+=x;e=clamp(e+y,.025,pi/2);view.selectedIndex=4;draw(true)}
+ function magnify(f){zoom=clamp(zoom*f,.5,12);reset.textContent=Math.round(zoom*100)+'%';draw(true)}
+ function rotate(x,y){a-=x;e=clamp(e+y,.025,pi/2);view.selectedIndex=4;draw(true)}
  function toggleRef(show){
- $('.stage iframe')?.remove();canvas.hidden=show;compare.textContent=show?'Voltar ao 3D':'Ver referência';
+ detail.hidden=show||![4,5].includes(id);$('.stage iframe')?.remove();canvas.hidden=show;compare.textContent=show?'Voltar ao 3D':'Ver referência';
  for(let x of [view,reset,move,$('#more'),$('#less')])x.hidden=show;
  if(show){let f=document.createElement('iframe');f.title='Página de referência · '+projects[id][2];f.src=ref;stage.append(f)}else draw()
  }
  all('.primary').forEach((b,i)=>b.onclick=()=>{
- id=i;let [uf,place,title,pages]=projects[i];$('.heading b').textContent=title;
+ id=i;which=0;detail.textContent='Letreiro';let [uf,place,title,pages]=projects[i];$('.heading b').textContent=title;
  $('.heading span').textContent=place+' · '+uf+' · '+(i===7?'Implantação aproximada':'Maquete ilustrativa')+' · Pág. '+pages;
  ref=source+'#page='+[4,5,7,9,10,12,12,14][i]+'&view=Fit';$('.foot a').href=ref;
  dialog.showModal();render=scene(i);preset();toggleRef(false);$('#close').focus()
@@ -294,6 +478,16 @@ class DNArchitecture extends HTMLElement{
  $('#shell').onfullscreenchange=()=>{if(!root.fullscreenElement){dialog.classList.remove('wide');full.textContent='Tela cheia'}draw()};
  view.onchange=()=>preset(view.selectedIndex);reset.onclick=()=>preset();$('#more').onclick=()=>magnify(1.22);$('#less').onclick=()=>magnify(1/1.22);
  move.onclick=()=>{pan=!pan;move.textContent=pan?'Girar':'Mover';canvas.style.cursor=pan?'move':'grab'};
+ const detail=$('#detail');
+ let which=0;
+ detail.onclick=()=>{
+ const second=id===4&&which++%2===1;
+ preset();a=0;e=.023;
+ focus=id===5?[31,7,-3.96]:second?[16,4,27.96]:[-11,8,-18.37];
+ zoom=Math.min(11,(id===5?4.4:4.8)*Math.max(1,stage.clientWidth/stage.clientHeight*.44));
+ reset.textContent=Math.round(zoom*100)+'%';view.selectedIndex=4;
+ detail.textContent=id===4?(second?'Sede':'Atendimento'):'Letreiro';draw()
+ };
  compare.onclick=()=>toggleRef(!canvas.hidden);
  canvas.onwheel=ev=>{ev.preventDefault();magnify(Math.exp(-ev.deltaY*.0014))};
  canvas.onpointerdown=ev=>{canvas.setPointerCapture(ev.pointerId);pointers.set(ev.pointerId,[ev.clientX,ev.clientY])};
@@ -305,7 +499,7 @@ class DNArchitecture extends HTMLElement{
  else rotate((x-prev[0])*.009,(y-prev[1])*.007)
  };
  canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=ev=>{pointers.delete(ev.pointerId);draw()};
- canvas.onkeydown=ev=>{let commands={ArrowLeft:()=>rotate(-.15,0),ArrowRight:()=>rotate(.15,0),ArrowUp:()=>rotate(0,.11),ArrowDown:()=>rotate(0,-.11),'+':()=>magnify(1.2),'-':()=>magnify(1/1.2),'0':()=>preset()};if(Object.hasOwn(commands,ev.key)){ev.preventDefault();commands[ev.key]()}};
+ canvas.onkeydown=ev=>{let commands={ArrowLeft:()=>rotate(-.15,0),ArrowRight:()=>rotate(.15,0),ArrowUp:()=>rotate(0,-.11),ArrowDown:()=>rotate(0,.11),'+':()=>magnify(1.2),'-':()=>magnify(1/1.2),'0':()=>preset()};if(Object.hasOwn(commands,ev.key)){ev.preventDefault();commands[ev.key]()}};
  const resize=new ResizeObserver(()=>draw());resize.observe(stage);
  this.cleanup=()=>{observer.disconnect();resize.disconnect();cancelAnimationFrame(frame);clearTimeout(timer);if(dialog.open)dialog.close()}
  }
